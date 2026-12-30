@@ -16,3 +16,5 @@ WORKDIR /app
 COPY . .
 
 RUN composer install --no-dev --optimize-autoloader --no-scripts --no-interaction
+EXPOSE 8080
+CMD php -S 0.0.0.0:${PORT:-8080} -t public
